@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Menu</title>
+  <link rel="stylesheet" href="/shared/style.css">
+  <link rel="stylesheet" href="/customer/customer.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <div id="restaurant" class="rname">…</div>
+      <div id="tableLabel" class="muted small"></div>
+    </div>
+    <div class="top-actions">
+      <button id="langBtn" class="btn small" type="button" aria-label="Español">ES</button>
+      <span id="conn" class="conn" aria-live="polite"></span>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Sections">
+    <button class="tab active" data-view="menu" type="button" id="tabMenu">Menu</button>
+    <button class="tab" data-view="orders" type="button" id="tabOrders">My orders</button>
+  </nav>
+
+  <main>
+    <div id="inactive" class="error hidden" role="alert"></div>
+    <div id="pageError" class="error hidden" role="alert"></div>
+
+    <section id="view-menu"></section>
+
+    <section id="view-orders" class="hidden">
+      <div id="ordersList"></div>
+      <div id="billBox" class="panel pad hidden"></div>
+    </section>
+
+    <section id="view-confirm" class="hidden"></section>
+  </main>
+
+  <button id="cartBar" class="cartbar hidden" type="button">
+    <span id="cartCount"></span><span id="cartTotal" class="price"></span>
+  </button>
+
+  <div id="sheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-body panel">
+      <button class="close btn small" type="button" id="sheetClose" aria-label="Close">✕</button>
+      <div id="sheetContent"></div>
+    </div>
+  </div>
+
+  <script src="/shared/live.js"></script>
+  <script src="/customer/customer.js"></script>
+</body>
+</html>
