@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QRMOS Staff Login</title>
+  <link rel="stylesheet" href="/shared/style.css">
+  <style>
+    main { max-width: 380px; margin: 10vh auto; padding: 0 16px; }
+    .panel { padding: 24px; }
+    h1 { font-size: 22px; margin: 0 0 4px; }
+    form > div { margin: 14px 0; }
+    .btn { width: 100%; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="panel">
+      <h1>QRMOS staff login</h1>
+      <p class="muted">Staff and managers only. Customers order from the QR code on their table.</p>
+      <form id="f">
+        <div><label for="u">Username</label><input id="u" type="text" autocomplete="username" required></div>
+        <div><label for="p">Password</label><input id="p" type="password" autocomplete="current-password" required></div>
+        <div id="err" class="error hidden" role="alert"></div>
+        <button class="btn primary" type="submit">Log in</button>
+      </form>
+    </div>
+  </main>
+  <script>
+    document.getElementById('f').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const err = document.getElementById('err');
+      err.classList.add('hidden');
+      const r = await fetch('/api/auth/login', {
+        method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ username: document.getElementById('u').value, password: document.getElementById('p').value }),
+      });
+      if (!r.ok) { err.textContent = (await r.json()).message; err.classList.remove('hidden'); return; }
+      const next = new URLSearchParams(location.search).get('next');
+      location.href = next && next.startsWith('/') && !next.startsWith('//') ? next : '/staff';
+    });
+  </script>
+</body>
+</html>
