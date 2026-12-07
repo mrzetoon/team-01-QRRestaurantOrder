@@ -101,3 +101,15 @@
 | D8     | K3        | Diagram ↔ P1 use case diagram | P1 diagram said payment would not be built, but FR-16/17 and UC-07 need it.                   | CR-03 replaced the P1 diagram.                               |
 | D9     | K2        | Use case ↔ domain model       | After the interview, UC-01 (2) offers a language and (4) shows allergens; neither had a home. | Added TableSession.language and MenuItem.allergens.          |
 | D10    | K2        | Use case ↔ domain model       | UC-03 6a cancels one line, but cancellation lived only on Order.                              | Added OrderLine.cancelled and cancelReason.                  |
+
+
+# P3 sections owned by Xuan Mai Tran (@keasark)
+
+## 3. The implemented system
+### 3.2 Component inventory
+<img width="600" height="417" alt="component_inventory_table" src="https://github.com/user-attachments/assets/9c677186-15f7-4ce1-b981-ed1a210f3c96" />
+
+<img width="416" height="452" alt="client_server_diagram" src="https://github.com/user-attachments/assets/4920d96c-c97a-4355-8d4f-af549c2cc73e" />
+
+### 3.3 Deviations from the approved design
+<img width="603" height="407" alt="Screenshot 2026-12-06 at 23 10 36" src="https://github.com/user-attachments/assets/157fb32c-5624-4eba-9cdf-417e71381582" />
