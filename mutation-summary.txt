@@ -1,0 +1,37 @@
+# npm run mutation (Stryker 8.7.1, command runner = npm test) — finished 2026-11-22 08:14 UTC, 34 min 42 s
+# 929 mutants in the six server modules listed in stryker.conf.json
+-------------|------------------|----------|-----------|------------|----------|----------|
+             | % Mutation score |          |           |            |          |          |
+File         |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+-------------|--------|---------|----------|-----------|------------|----------|----------|
+All files    |  70.51 |   70.51 |      465 |       190 |        274 |        0 |        0 |
+ access      |  70.59 |   70.59 |       47 |        61 |         45 |        0 |        0 |
+  access.js  |  70.59 |   70.59 |       47 |        61 |         45 |        0 |        0 |
+ live        |  64.94 |   64.94 |       31 |        19 |         27 |        0 |        0 |
+  hub.js     |  64.94 |   64.94 |       31 |        19 |         27 |        0 |        0 |
+ menu        |  72.26 |   72.26 |      103 |         9 |         43 |        0 |        0 |
+  menu.js    |  72.26 |   72.26 |      103 |         9 |         43 |        0 |        0 |
+ orders      |  75.00 |   75.00 |      156 |        84 |         80 |        0 |        0 |
+  orders.js  |  75.00 |   75.00 |      156 |        84 |         80 |        0 |        0 |
+ payment     |  61.74 |   61.74 |       92 |         0 |         57 |        0 |        0 |
+  adapter.js |  61.74 |   61.74 |       92 |         0 |         57 |        0 |        0 |
+ tables      |  70.67 |   70.67 |       36 |        17 |         22 |        0 |        0 |
+  tables.js  |  70.67 |   70.67 |       36 |        17 |         22 |        0 |        0 |
+-------------|--------|---------|----------|-----------|------------|----------|----------|
+
+# Surviving mutants by kind
+ 119  StringLiteral
+  62  ConditionalExpression
+  17  EqualityOperator
+  17  ObjectLiteral
+  11  LogicalOperator
+  11  MethodExpression
+   8  BooleanLiteral
+   8  ArrowFunction
+   8  BlockStatement
+   7  ArrayDeclaration
+   3  ArithmeticOperator
+   2  Regex
+   1  AssignmentOperator
+
+# The full list, with source lines, is in reports/mutation/mutation.html after running npm run mutation.
