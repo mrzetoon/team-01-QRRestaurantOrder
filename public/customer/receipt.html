@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Receipt</title>
+  <link rel="stylesheet" href="/shared/style.css">
+  <link rel="stylesheet" href="/customer/customer.css">
+</head>
+<body>
+  <main>
+    <div id="box" class="panel pad" aria-live="polite"><p class="muted">Checking your payment…</p></div>
+    <a class="btn" id="back" href="#">Back to the menu</a>
+  </main>
+  <script>
+    // UC-07 steps 6–8: wait for the gateway's verified result, then show the receipt (FR-20).
+    // After 2 minutes with no result, say so (alternate 6b).
+    (function () {
+      const token = location.pathname.split('/')[2];
+      const checkout = new URLSearchParams(location.search).get('checkout');
+      const box = document.getElementById('box');
+      document.getElementById('back').href = `/t/${token}`;
+      const money = (c) => `$${(c / 100).toFixed(2)}`;
+      const started = Date.now();
+      async function check() {
+        const r = await fetch(`/api/t/${token}/payments/${encodeURIComponent(checkout)}`);
+        const p = await r.json();
+        if (!r.ok) { box.innerHTML = '<p class="error"></p>'; box.firstChild.textContent = p.message; return; }
+        if (p.status === 'APPROVED') {
+          box.innerHTML = `<div class="muted">Payment approved · Table ${p.tableNumber}</div>
+            <div class="big">${money(p.amountCents)}</div>
+            <div class="row line"><span>Time</span><span>${new Date(p.time).toLocaleString()}</span></div>
+            <div class="row line"><span>Payment reference</span><span id="ref"></span></div>
+            <div class="row line"><span>Orders</span><span>${p.orderNumbers.map((n) => '#' + n).join(', ')}</span></div>`;
+          document.getElementById('ref').textContent = p.gatewayRef;
+        } else if (p.status === 'DECLINED') {
+          box.innerHTML = '<p class="error">The payment was declined. Nothing was charged. Try again or ask a server.</p>';
+        } else if (p.status === 'CANCELLED') {
+          box.innerHTML = '<p>Payment cancelled. Your orders are still unpaid.</p>';
+        } else if (Date.now() - started > 120000) {
+          box.innerHTML = '<p class="error">We could not confirm the payment. Please ask a server.</p>';
+        } else {
+          setTimeout(check, 1000);
+        }
+      }
+      check();
+    })();
+  </script>
+</body>
+</html>
