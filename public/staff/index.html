@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QRMOS Staff Queue</title>
+  <link rel="stylesheet" href="/shared/style.css">
+  <link rel="stylesheet" href="/staff/staff.css">
+</head>
+<body>
+  <header class="bar">
+    <strong>QRMOS · Staff</strong>
+    <nav class="views" aria-label="Views">
+      <button class="vbtn active" data-view="server" type="button">Servers</button>
+      <button class="vbtn" data-view="kitchen" type="button">Kitchen</button>
+      <button class="vbtn" data-view="menu" type="button">Sold out</button>
+    </nav>
+    <span class="spacer"></span>
+    <span id="conn" class="conn" aria-live="polite"></span>
+    <span id="who" class="muted"></span>
+    <a id="mgrLink" class="btn small hidden" href="/manager">Manager</a>
+    <button id="logout" class="btn small" type="button">Log out</button>
+  </header>
+  <div id="alerts" aria-live="assertive"></div>
+  <main>
+    <div id="err" class="error hidden" role="alert"></div>
+    <div id="queue"></div>
+    <div id="menuView" class="hidden"></div>
+  </main>
+  <script src="/shared/live.js"></script>
+  <script src="/staff/staff.js"></script>
+</body>
+</html>
