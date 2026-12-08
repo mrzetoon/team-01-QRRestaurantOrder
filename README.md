@@ -46,7 +46,7 @@ No password, key or secret is stored in this repository.
 ## Tests and measurements
 
 ```bash
-npm test          # 49 tests (48 pass, 1 marked TODO = known defect K1)
+npm test          # 50 tests (49 pass, 1 marked TODO = known defect K1)
 npm run coverage  # same suite with line/branch coverage of src/
 npm run mutation  # Stryker mutation testing of the six server modules (about 20 minutes)
 npm run perf      # QR-01 benchmark: 20 tables x 5 rounds = 100 orders, push vs 1-s polling
