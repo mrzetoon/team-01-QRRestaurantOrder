@@ -1,0 +1,56 @@
+# npm test — 2026-11-22T07:46Z — node v22.23.5 — Linux x86_64
+ok 1 - T32 each table's QR code decodes to its own URL, and no two tables share one
+ok 2 - T33 a table URL shows the menu grouped by category with no login
+ok 3 - T34 every item shows its name, description, price and availability as stored
+ok 4 - T35 an order submitted from table 5's URL is tagged table 5 and confirmed with its staff-queue number
+ok 5 - T36 the menu in Spanish shows the Spanish text entered for each category, item and description
+ok 6 - T37 an item tagged with milk and nuts shows both allergens
+ok 7 - T38 an empty cart cannot be submitted, and an unknown table link is refused
+ok 8 - T45 a manager's add, edit and delete each appear on a freshly loaded customer menu
+ok 9 - T46 a negative price or an empty name is refused
+ok 10 - T47 a deactivated table says it is not taking orders and refuses Submit, keeping the cart
+ok 11 - T48 a manager can add a table; a duplicate table number is refused
+ok 12 - T39 the kitchen does not see an order until a server confirms it; then it appears as Received
+ok 13 - T40 three orders from three tables appear oldest first
+ok 14 - T41 the queue shows 5 min for an order received 5 minutes ago
+ok 15 - T42 a server can cancel a whole order with a reason; it leaves the queue and the kitchen never saw it
+ok 16 - T43 marking an item sold out shows it sold out on a freshly loaded menu; marking it available lets it be added again
+ok 17 - T44 the customer's status list shows the status staff set
+ok 18 - T14 every staff and manager endpoint refuses a request with no session (401)
+ok 19 - T15 every manager-only endpoint refuses a Staff session (403)
+ok 20 - T16 a wrong password is refused; a right one gives an HttpOnly session cookie
+ok 21 - T17 a session stops working after logout and after 8 hours
+ok 22 - T18 staff and manager pages redirect to the login page when logged out
+ok 23 - T19 stored passwords are salted hashes, never the password itself
+ok 24 - T20 an approved payment marks every order of the bill Paid and the receipt shows amount, time and reference
+ok 25 - T21 a declined payment leaves the orders unpaid and alerts staff with the table and amount
+ok 26 - T22 a webhook with a wrong signature, or approving the wrong amount, changes nothing
+ok 27 - T23 the same approved result delivered twice is recorded once
+ok 28 - T24 with nothing unpaid, paying is refused
+ok 29 - T25 no card data can be stored: no card column in the schema and none sent to the gateway
+ok 30 - T50 paying for an order the kitchen is still preparing does not hide it from the customer
+not ok 31 - T49 a line cancelled while the customer is on the gateway page is not charged # TODO Known defect K1 (§4.7): the amount is fixed when checkout starts
+ok 32 - T26 a new order is pushed to an open staff screen without a reload, within 3 s
+ok 33 - T27 a staff socket without a valid session is refused
+ok 34 - T28 polling every second returns exactly the events missed since the last one seen
+ok 35 - T29 phones at one table see each other's cart changes; another table does not
+ok 36 - T30 the customer's page is told when staff change the order status
+ok 37 - T31 a socket for an unknown table is refused
+ok 38 - T01 line price = (base price + chosen option deltas) × quantity
+ok 39 - T02 cart total is recalculated after a quantity change and after a removal
+ok 40 - T03 a note of 200 characters is accepted and 201 is refused
+ok 41 - T04 quantity 0 is refused and quantity 1 is accepted
+ok 42 - T05 a sold-out item cannot be added to the cart
+ok 43 - T06 an item that sold out after it was added is named and removed on submit; the rest stays
+ok 44 - T07 submitting twice with the same submission key records one order
+ok 45 - T08 the order is priced at submit time from the current menu, not when the line was added
+ok 46 - T09 status moves forward one step at a time; skipping and reversing are refused
+ok 47 - T10 cancelling one line keeps the others, lowers the total by that line, and records the reason
+ok 48 - T11 the bill totals every unpaid order of the table session and leaves out cancelled ones
+ok 49 - T12 every status change is recorded with a time and the staff member
+ok 50 - T13 an option from another item, or two options of one group, is refused
+# tests 50
+# pass 49
+# fail 0
+# todo 1
+# duration_ms 2459.324629

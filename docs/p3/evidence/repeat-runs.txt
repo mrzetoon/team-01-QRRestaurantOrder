@@ -1,0 +1,11 @@
+# 10 consecutive runs of npm test
+# pass 49 # fail 0 # todo 1 
+# pass 49 # fail 0 # todo 1 
+# pass 49 # fail 0 # todo 1 
+# pass 49 # fail 0 # todo 1 
+# pass 49 # fail 0 # todo 1 
+# pass 49 # fail 0 # todo 1 
+# pass 49 # fail 0 # todo 1 
+# pass 49 # fail 0 # todo 1 
+# pass 49 # fail 0 # todo 1 
+# pass 49 # fail 0 # todo 1 
